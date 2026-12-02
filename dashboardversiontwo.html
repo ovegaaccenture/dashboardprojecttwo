@@ -3,8 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light">
-<title>Dashboard de Sprints · GloMo MX</title>
+<title>Dashboard de Sprints GloMo MX</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <style>
 :root {
@@ -15,102 +14,85 @@
 }
 * { box-sizing:border-box; margin:0; padding:0; }
 body { font-family: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
-       background:var(--gray-50); color:var(--gray-900); font-size:14px; line-height:1.45; }
+       background:var(--gray-50); color:var(--gray-900); font-size:14px; }
 header.top { background:var(--blue); color:#fff; padding:20px 28px; }
 header.top h1 { font-size:20px; font-weight:700; }
-header.top p  { font-size:12px; opacity:.8; margin-top:3px; }
-.team-bar { position:sticky; top:0; z-index:20; background:#fff; border-bottom:1px solid var(--gray-300);
-            padding:10px 28px; display:flex; align-items:center; gap:8px; box-shadow:0 2px 6px rgba(0,0,0,.04); }
-.team-bar-label { font-size:12px; color:var(--gray-500); font-weight:600; margin-right:4px; }
-.team-btn { border:1px solid var(--gray-300); background:#fff; color:var(--gray-700); border-radius:20px;
-            padding:6px 16px; font-size:13px; font-weight:600; cursor:pointer; }
+header.top p  { font-size:12px; opacity:.8; margin-top:4px; }
+.filter-bar { position:sticky; top:0; z-index:20; background:#fff; border-bottom:1px solid var(--gray-300);
+              padding:10px 28px; display:flex; align-items:center; gap:8px; flex-wrap:wrap; box-shadow:var(--shadow); }
+.filter-bar .lbl { font-size:12px; font-weight:600; color:var(--gray-500); margin-right:4px; }
+.team-btn, .person-btn { border:1px solid var(--gray-300); background:#fff; color:var(--gray-700);
+       padding:6px 14px; border-radius:18px; font-size:12px; font-weight:600; cursor:pointer; font-family:inherit; }
 .team-btn.active { background:var(--blue); border-color:var(--blue); color:#fff; }
 .team-btn:focus-visible, .person-btn:focus-visible { outline:2px solid var(--blue-mid); outline-offset:2px; }
-main { max-width:1400px; margin:0 auto; padding:22px 28px 48px; display:flex; flex-direction:column; gap:18px; }
+main { max-width:1400px; margin:0 auto; padding:22px 28px 40px; display:flex; flex-direction:column; gap:18px; }
 .card { background:#fff; border-radius:var(--radius); box-shadow:var(--shadow); padding:18px 20px; min-width:0; }
-.grid-2      { display:grid; grid-template-columns:repeat(auto-fit, minmax(420px, 1fr)); gap:18px; }
+.grid-2 { display:grid; grid-template-columns:repeat(auto-fit, minmax(420px, 1fr)); gap:18px; }
 .section-header { display:flex; align-items:center; gap:10px; margin-bottom:14px;
-                  padding-bottom:6px; border-bottom:2px solid var(--blue); flex-wrap:wrap; }
+                  padding-bottom:6px; border-bottom:2px solid var(--blue); }
 .section-title  { font-size:15px; font-weight:700; color:var(--gray-700); }
 .section-tag    { font-size:11px; font-weight:600; padding:2px 10px; border-radius:10px;
                   background:var(--gray-100); color:var(--gray-500); border:1px solid var(--gray-300); }
-.section-note   { font-size:11px; color:var(--gray-500); margin-left:auto; }
-.totals-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:18px; }
-.total-card  { background:#fff; border-radius:var(--radius); box-shadow:var(--shadow); padding:20px 24px; border-left:5px solid var(--blue); }
-.total-card.alt { border-left-color:var(--blue-mid); }
-.total-label { font-size:12px; font-weight:600; color:var(--gray-500); }
-.total-value { font-size:40px; font-weight:800; color:var(--gray-900); line-height:1.1; margin-top:4px; }
-.total-sub   { font-size:11px; color:var(--gray-500); margin-top:4px; }
+.totals-row { display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:18px; }
+.total-card { background:#fff; border-radius:var(--radius); box-shadow:var(--shadow); padding:20px 24px;
+              border-left:5px solid var(--blue); }
+.total-card .t-label { font-size:13px; font-weight:600; color:var(--gray-500); }
+.total-card .t-value { font-size:42px; font-weight:800; color:var(--blue); line-height:1.1; margin-top:4px; }
+.total-card .t-sub   { font-size:12px; color:var(--gray-500); margin-top:2px; }
 .estado-grid       { display:flex; flex-wrap:wrap; gap:10px; }
-.estado-card       { border-radius:10px; padding:14px 18px; min-width:110px;
-                     text-align:center; flex:1; max-width:160px; }
+.estado-card       { border-radius:10px; padding:14px 18px; min-width:110px; text-align:center; flex:1; max-width:160px; }
 .estado-card-label { font-size:11px; font-weight:600; margin-bottom:4px; }
 .estado-card-value { font-size:30px; font-weight:800; line-height:1; }
 .estado-card-pct   { font-size:11px; margin-top:4px; opacity:.75; }
 .donut-wrap  { position:relative; height:230px; }
 .donut-legend{ display:flex; flex-wrap:wrap; justify-content:center; gap:14px; margin-top:12px; font-size:12px; color:var(--gray-700); }
-.legend-row  { display:flex; flex-wrap:wrap; gap:6px 14px; margin-bottom:10px; font-size:12px; color:var(--gray-700); }
+.legend-row  { display:flex; flex-wrap:wrap; gap:12px; margin-bottom:10px; font-size:11px; color:var(--gray-700); }
 .legend-item { display:flex; align-items:center; gap:6px; }
-.legend-dot  { width:11px; height:11px; border-radius:3px; flex:none; }
-.legend-line { width:16px; height:3px; border-radius:2px; flex:none; }
+.legend-dot  { width:11px; height:11px; border-radius:3px; flex-shrink:0; }
+.legend-line { width:16px; height:3px; border-radius:2px; flex-shrink:0; }
 .chart-wrap    { position:relative; height:340px; }
-.chart-wrap-sm { position:relative; height:220px; }
+.chart-wrap-sm { position:relative; height:240px; }
+.avance-subtitle      { font-size:12px; color:var(--gray-500); margin-bottom:10px; }
 .avance-sprint-row  { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:16px; }
 .avance-sprint-card { border-radius:8px; padding:8px 10px; text-align:center; min-width:60px; flex:1; }
 .sp-label           { font-size:10px; font-weight:600; margin-bottom:2px; }
 .sp-pct             { font-size:15px; font-weight:800; line-height:1.1; }
 .sp-frac            { font-size:10px; margin-top:2px; opacity:.7; }
-.avance-subtitle      { font-size:12px; color:var(--gray-500); margin-bottom:10px; }
 .avance-legend        { display:flex; gap:14px; margin-bottom:10px; font-size:11px; color:var(--gray-500); }
 .avance-legend-item   { display:flex; align-items:center; gap:5px; }
 .avance-legend-swatch { width:12px; height:12px; border-radius:3px; }
 .avance-bar-label     { font-size:12px; color:var(--blue-mid); font-weight:500; margin-bottom:6px; }
 .person-filter { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px; }
-.person-btn { border:1px solid var(--gray-300); background:#fff; color:var(--gray-700); border-radius:18px;
-              padding:5px 12px; font-size:12px; font-weight:600; cursor:pointer; }
-.empty-note { font-size:12px; color:var(--gray-500); padding:30px 0; text-align:center; display:none; }
-footer { text-align:center; font-size:11px; color:var(--gray-500); padding:0 0 24px; }
-@media (max-width:520px) {
-  .grid-2 { grid-template-columns:1fr; }
-  main { padding:16px 12px 40px; } .team-bar { padding:10px 12px; } header.top { padding:16px 14px; }
-}
+.sub-note { font-size:12px; color:var(--gray-500); margin-bottom:8px; }
+.empty-msg { font-size:13px; color:var(--gray-500); text-align:center; padding:40px 0; }
+footer { font-size:11px; color:var(--gray-500); text-align:center; padding-bottom:24px; }
+@media (max-width:520px) { .grid-2 { grid-template-columns:1fr; } main { padding:16px; } }
 </style>
 </head>
 <body>
 <header class="top">
-  <h1>Dashboard de Sprints · GloMo MX</h1>
+  <h1>Dashboard de Sprints GloMo MX</h1>
   <p id="hdr-meta"></p>
 </header>
 
-<div class="team-bar">
-  <span class="team-bar-label">Equipo</span>
+<div class="filter-bar">
+  <span class="lbl">Equipo:</span>
   <button class="team-btn active" data-team="all" onclick="setTeam('all')">Todos</button>
   <button class="team-btn" data-team="local" onclick="setTeam('local')">Local</button>
   <button class="team-btn" data-team="global" onclick="setTeam('global')">Holding</button>
 </div>
 
 <main>
-  <!-- 1. Totales -->
-  <div class="totals-grid">
-    <div class="total-card">
-      <div class="total-label">Tareas con sprint</div>
-      <div class="total-value" id="tot-sprint">0</div>
-      <div class="total-sub">Asignadas a un sprint del orden · sin migración</div>
-    </div>
-    <div class="total-card alt">
-      <div class="total-label">Tareas totales</div>
-      <div class="total-value" id="tot-all">0</div>
-      <div class="total-sub">Hoja estatus general · sin migración</div>
-    </div>
+  <div class="totals-row">
+    <div class="total-card"><div class="t-label">Tareas con sprint</div><div class="t-value" id="tot-sprint">0</div><div class="t-sub">sin tareas de migración</div></div>
+    <div class="total-card"><div class="t-label">Tareas totales</div><div class="t-value" id="tot-all">0</div><div class="t-sub">sin tareas de migración</div></div>
   </div>
 
-  <!-- 2. Distribución por estado -->
   <div class="card">
     <div class="section-header"><span class="section-title">Distribución por Estado</span><span class="section-tag">estatus general</span></div>
     <div class="estado-grid" id="estado-grid"></div>
   </div>
 
-  <!-- 3. Donas -->
   <div class="grid-2">
     <div class="card">
       <div class="section-header"><span class="section-title">Distribución por Equipo</span><span class="section-tag">estatus general</span></div>
@@ -123,14 +105,12 @@ footer { text-align:center; font-size:11px; color:var(--gray-500); padding:0 0 2
     </div>
   </div>
 
-  <!-- 4. Estatus general -->
   <div class="card">
     <div class="section-header"><span class="section-title">Estatus General</span><span class="section-tag">estatus general</span></div>
     <div class="legend-row" id="leg-eg"></div>
     <div class="chart-wrap"><canvas id="chartEG"></canvas></div>
   </div>
 
-  <!-- 5. Avance general -->
   <div class="card">
     <div class="section-header"><span class="section-title">Avance de Entrega General</span><span class="section-tag">estatus general</span></div>
     <p class="avance-subtitle">Accepted + Discarded + Ready to verify, % sobre total por sprint</p>
@@ -144,14 +124,12 @@ footer { text-align:center; font-size:11px; color:var(--gray-500); padding:0 0 2
     <div class="chart-wrap-sm"><canvas id="chartAvanceEG"></canvas></div>
   </div>
 
-  <!-- 6. Estatus por sprint -->
   <div class="card">
     <div class="section-header"><span class="section-title">Estatus General por Sprint</span><span class="section-tag">estatus por sprint</span></div>
     <div class="legend-row" id="leg-es"></div>
     <div class="chart-wrap"><canvas id="chartES"></canvas></div>
   </div>
 
-  <!-- 7. Avance por sprint -->
   <div class="card">
     <div class="section-header"><span class="section-title">Avance de Entrega por Sprint</span><span class="section-tag">estatus por sprint</span></div>
     <p class="avance-subtitle">Accepted + Discarded + Ready to verify, % sobre total por sprint</p>
@@ -165,21 +143,21 @@ footer { text-align:center; font-size:11px; color:var(--gray-500); padding:0 0 2
     <div class="chart-wrap-sm"><canvas id="chartAvanceES"></canvas></div>
   </div>
 
-  <!-- 8. Análisis + Validación -->
   <div class="grid-2">
     <div class="card">
-      <div class="section-header"><span class="section-title">Análisis</span><span class="section-tag">estatus general</span><span class="section-note" id="note-an"></span></div>
+      <div class="section-header"><span class="section-title">Análisis</span><span class="section-tag">estatus general</span></div>
+      <p class="sub-note" id="note-an"></p>
       <div class="legend-row" id="leg-an"></div>
       <div class="chart-wrap"><canvas id="chartAN"></canvas></div>
     </div>
     <div class="card">
-      <div class="section-header"><span class="section-title">Validación</span><span class="section-tag">estatus general</span><span class="section-note" id="note-va"></span></div>
+      <div class="section-header"><span class="section-title">Validación</span><span class="section-tag">estatus general</span></div>
+      <p class="sub-note" id="note-va"></p>
       <div class="legend-row" id="leg-va"></div>
       <div class="chart-wrap"><canvas id="chartVA"></canvas></div>
     </div>
   </div>
 
-  <!-- 9. Equipo local -->
   <div class="card">
     <div class="section-header">
       <span class="section-title">Equipo Local</span>
@@ -190,24 +168,23 @@ footer { text-align:center; font-size:11px; color:var(--gray-500); padding:0 0 2
     <div class="chart-wrap" style="height:320px"><canvas id="chartLocal"></canvas></div>
   </div>
 
-  <!-- 10. Retrasos -->
   <div class="grid-2">
     <div class="card">
-      <div class="section-header"><span class="section-title">Retraso Análisis</span><span class="section-tag">estatus general</span><span class="section-note" id="note-dan"></span></div>
-      <div class="chart-wrap-sm"><canvas id="chartDelayAN"></canvas></div>
-      <div class="empty-note" id="empty-dan">Sin tareas de análisis con retraso para este equipo</div>
+      <div class="section-header"><span class="section-title">Retraso Análisis</span><span class="section-tag">estatus general</span></div>
+      <p class="sub-note" id="note-dan"></p>
+      <div class="chart-wrap-sm" id="wrap-dan"><canvas id="chartDelayAN"></canvas></div>
     </div>
     <div class="card">
-      <div class="section-header"><span class="section-title">Retraso Validación</span><span class="section-tag">estatus general</span><span class="section-note" id="note-dva"></span></div>
-      <div class="chart-wrap-sm"><canvas id="chartDelayVA"></canvas></div>
-      <div class="empty-note" id="empty-dva">Sin tareas de validación con retraso para este equipo</div>
+      <div class="section-header"><span class="section-title">Retraso Validación</span><span class="section-tag">estatus general</span></div>
+      <p class="sub-note" id="note-dva"></p>
+      <div class="chart-wrap-sm" id="wrap-dva"><canvas id="chartDelayVA"></canvas></div>
     </div>
   </div>
 </main>
 <footer id="foot"></footer>
 
 <script>
-let DATA = {"totals": {"all": {"total": 387, "withSprint": 348}, "local": {"total": 291, "withSprint": 261}, "global": {"total": 95, "withSprint": 86}}, "estados": {"all": {"Accepted": 297, "Discarded": 38, "New": 10, "Blocked": 10, "Ready To Verify": 11, "Analysing": 4, "In Progress": 2, "Ready": 4, "Test": 0, "Deployed": 9, "To Rework": 1}, "local": {"Accepted": 225, "Discarded": 27, "New": 9, "Blocked": 6, "Ready To Verify": 10, "Analysing": 3, "In Progress": 2, "Ready": 3, "Test": 0, "Deployed": 5, "To Rework": 1}, "global": {"Accepted": 72, "Discarded": 11, "New": 1, "Blocked": 3, "Ready To Verify": 1, "Analysing": 1, "In Progress": 0, "Ready": 1, "Test": 0, "Deployed": 4, "To Rework": 0}}, "estatusGeneral": {"all": {"sprintTeam": {"local": [7, 9, 8, 14, 12, 13, 10, 11, 11, 10, 15, 26, 16, 13, 13, 14, 17, 15, 6, 9, 5, 7], "global": [1, 4, 3, 4, 6, 6, 8, 5, 7, 7, 4, 6, 9, 4, 0, 3, 0, 4, 1, 0, 1, 3]}, "estadoBySprint": {"Accepted": [8, 11, 9, 17, 14, 14, 13, 11, 15, 15, 16, 28, 20, 13, 12, 16, 15, 16, 4, 6, 0, 0], "Discarded": [0, 1, 1, 1, 3, 5, 4, 3, 1, 2, 2, 3, 3, 1, 1, 1, 2, 1, 0, 1, 0, 1], "New": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "Blocked": [0, 1, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 4], "Ready To Verify": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 1, 3, 4], "Analysing": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "In Progress": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0], "Ready": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 1, 1], "Test": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "Deployed": [0, 0, 0, 0, 0, 0, 1, 1, 2, 0, 1, 0, 1, 3, 0, 0, 0, 0, 0, 0, 0, 0], "To Rework": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0]}, "avance": {"totals": [8, 12, 10, 18, 17, 19, 17, 14, 16, 17, 18, 31, 23, 14, 13, 17, 17, 18, 6, 8, 3, 5], "totalPerSprint": [8, 13, 11, 18, 18, 19, 18, 16, 18, 17, 19, 32, 25, 17, 13, 17, 17, 19, 8, 9, 6, 10], "pct": [100.0, 92.3, 90.9, 100.0, 94.4, 100.0, 94.4, 87.5, 88.9, 100.0, 94.7, 96.9, 92.0, 82.4, 100.0, 100.0, 100.0, 94.7, 75.0, 88.9, 50.0, 50.0]}}, "local": {"sprintTeam": {"local": [7, 9, 8, 14, 12, 13, 10, 11, 11, 10, 15, 26, 16, 13, 13, 14, 17, 15, 6, 9, 5, 7], "global": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, "estadoBySprint": {"Accepted": [7, 8, 6, 13, 9, 11, 8, 9, 10, 8, 12, 23, 13, 10, 12, 13, 15, 12, 3, 6, 0, 0], "Discarded": [0, 1, 1, 1, 2, 2, 2, 1, 1, 2, 2, 3, 1, 1, 1, 1, 2, 1, 0, 1, 0, 0], "New": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "Blocked": [0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 3], "Ready To Verify": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 1, 3, 3], "Analysing": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "In Progress": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0], "Ready": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 1], "Test": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "Deployed": [0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 1, 2, 0, 0, 0, 0, 0, 0, 0, 0], "To Rework": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0]}, "avance": {"totals": [7, 9, 7, 14, 11, 13, 10, 10, 11, 10, 14, 26, 14, 11, 13, 14, 17, 14, 5, 8, 3, 3], "totalPerSprint": [7, 9, 8, 14, 12, 13, 10, 11, 11, 10, 15, 26, 16, 13, 13, 14, 17, 15, 6, 9, 5, 7], "pct": [100.0, 100.0, 87.5, 100.0, 91.7, 100.0, 100.0, 90.9, 100.0, 100.0, 93.3, 100.0, 87.5, 84.6, 100.0, 100.0, 100.0, 93.3, 83.3, 88.9, 60.0, 42.9]}}, "global": {"sprintTeam": {"local": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "global": [1, 4, 3, 4, 6, 6, 8, 5, 7, 7, 4, 6, 9, 4, 0, 3, 0, 4, 1, 0, 1, 3]}, "estadoBySprint": {"Accepted": [1, 3, 3, 4, 5, 3, 5, 2, 5, 7, 4, 5, 7, 3, 0, 3, 0, 4, 1, 0, 0, 0], "Discarded": [0, 0, 0, 0, 1, 3, 2, 2, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 1], "New": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "Blocked": [0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1], "Ready To Verify": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1], "Analysing": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "In Progress": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "Ready": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0], "Test": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "Deployed": [0, 0, 0, 0, 0, 0, 1, 0, 2, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0], "To Rework": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, "avance": {"totals": [1, 3, 3, 4, 6, 6, 7, 4, 5, 7, 4, 5, 9, 3, 0, 3, 0, 4, 1, 0, 0, 2], "totalPerSprint": [1, 4, 3, 4, 6, 6, 8, 5, 7, 7, 4, 6, 9, 4, 0, 3, 0, 4, 1, 0, 1, 3], "pct": [100.0, 75.0, 100.0, 100.0, 100.0, 100.0, 87.5, 80.0, 71.4, 100.0, 100.0, 83.3, 100.0, 75.0, 0.0, 100.0, 0.0, 100.0, 100.0, 0.0, 0.0, 66.7]}}}, "estatusGeneralSprint": {"all": {"sprintTeam": {"local": [7, 9, 8, 14, 12, 13, 10, 11, 11, 10, 15, 26, 16, 13, 13, 14, 17, 15, 7, 9, 5, 7], "global": [1, 4, 3, 4, 6, 6, 8, 5, 7, 7, 4, 6, 9, 4, 0, 3, 0, 4, 1, 0, 1, 3]}, "estadoBySprint": {"Accepted": [8, 11, 9, 17, 14, 14, 13, 12, 17, 13, 7, 11, 3, 5, 4, 6, 5, 9, 0, 0, 0, 0], "Discarded": [0, 1, 1, 1, 2, 5, 4, 3, 1, 3, 3, 1, 2, 0, 1, 0, 1, 1, 0, 1, 0, 1], "New": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 6, 2, 5, 0, 2, 1, 0, 0, 0, 0, 0], "Blocked": [0, 1, 1, 0, 2, 0, 1, 0, 0, 0, 2, 5, 1, 3, 1, 1, 1, 2, 2, 0, 1, 4], "Ready To Verify": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 5, 3, 2, 4, 3, 2, 2, 4, 1, 4], "Analysing": [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 3, 0, 2, 1, 0, 0, 1, 0, 0, 0], "In Progress": [0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 3, 2, 0, 2, 3, 3, 1, 2, 1, 1, 0], "Ready": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 4, 0, 1, 0, 1, 2, 1, 0, 0, 1], "Test": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 1, 0, 0, 2, 2, 0, 3, 2, 0], "Deployed": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "To Rework": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0]}, "avance": {"totals": [8, 12, 10, 18, 16, 19, 17, 15, 18, 16, 12, 14, 10, 8, 7, 10, 9, 12, 2, 5, 1, 5], "totalPerSprint": [8, 13, 11, 18, 18, 19, 18, 16, 18, 17, 19, 32, 25, 17, 13, 17, 17, 19, 8, 9, 6, 10], "pct": [100.0, 92.3, 90.9, 100.0, 88.9, 100.0, 94.4, 93.8, 100.0, 94.1, 63.2, 43.8, 40.0, 47.1, 53.8, 58.8, 52.9, 63.2, 25.0, 55.6, 16.7, 50.0]}}, "local": {"sprintTeam": {"local": [7, 9, 8, 14, 12, 13, 10, 11, 11, 10, 15, 26, 16, 13, 13, 14, 17, 15, 7, 9, 5, 7], "global": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, "estadoBySprint": {"Accepted": [7, 8, 6, 13, 9, 11, 7, 10, 10, 8, 4, 9, 3, 4, 4, 5, 5, 8, 0, 0, 0, 0], "Discarded": [0, 1, 1, 1, 2, 2, 2, 1, 1, 2, 3, 1, 1, 0, 1, 0, 1, 1, 0, 1, 0, 0], "New": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 5, 1, 5, 0, 1, 1, 0, 0, 0, 0, 0], "Blocked": [0, 0, 1, 0, 1, 0, 1, 0, 0, 0, 2, 4, 1, 2, 1, 0, 1, 2, 2, 0, 1, 3], "Ready To Verify": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 1, 0, 1, 2, 4, 3, 1, 1, 4, 1, 3], "Analysing": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 0, 2, 1, 0, 0, 1, 0, 0, 0], "In Progress": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 0, 2, 3, 3, 1, 2, 1, 0, 0], "Ready": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 3, 0, 1, 0, 1, 0, 1, 0, 0, 1], "Test": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 1, 0, 0, 2, 2, 0, 3, 2, 0], "Deployed": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "To Rework": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0]}, "avance": {"totals": [7, 9, 7, 14, 11, 13, 9, 11, 11, 10, 9, 11, 4, 5, 7, 9, 9, 10, 1, 5, 1, 3], "totalPerSprint": [7, 9, 8, 14, 12, 13, 10, 11, 11, 10, 15, 26, 16, 13, 13, 14, 17, 15, 7, 9, 5, 7], "pct": [100.0, 100.0, 87.5, 100.0, 91.7, 100.0, 90.0, 100.0, 100.0, 100.0, 60.0, 42.3, 25.0, 38.5, 53.8, 64.3, 52.9, 66.7, 14.3, 55.6, 20.0, 42.9]}}, "global": {"sprintTeam": {"local": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "global": [1, 4, 3, 4, 6, 6, 8, 5, 7, 7, 4, 6, 9, 4, 0, 3, 0, 4, 1, 0, 1, 3]}, "estadoBySprint": {"Accepted": [1, 3, 3, 4, 5, 3, 6, 2, 7, 5, 3, 2, 0, 1, 0, 1, 0, 1, 0, 0, 0, 0], "Discarded": [0, 0, 0, 0, 0, 3, 2, 2, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1], "New": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0], "Blocked": [0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0, 1], "Ready To Verify": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 5, 2, 0, 0, 0, 1, 1, 0, 0, 1], "Analysing": [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0], "In Progress": [0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0], "Ready": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 2, 0, 0, 0, 0], "Test": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "Deployed": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "To Rework": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, "avance": {"totals": [1, 3, 3, 4, 5, 6, 8, 4, 7, 6, 3, 3, 6, 3, 0, 1, 0, 2, 1, 0, 0, 2], "totalPerSprint": [1, 4, 3, 4, 6, 6, 8, 5, 7, 7, 4, 6, 9, 4, 0, 3, 0, 4, 1, 0, 1, 3], "pct": [100.0, 75.0, 100.0, 100.0, 83.3, 100.0, 100.0, 80.0, 100.0, 85.7, 75.0, 50.0, 66.7, 75.0, 0.0, 33.3, 0.0, 50.0, 100.0, 0.0, 0.0, 66.7]}}}, "analisis": {"all": {"local": [4, 3, 5, 5, 5, 11, 7, 8, 8, 6, 10, 15, 6, 8, 7, 5, 5, 9, 3, 8, 4, 4], "global": [0, 2, 0, 3, 3, 3, 6, 5, 7, 6, 2, 3, 2, 2, 0, 1, 0, 2, 1, 0, 0, 3], "estados": {"Accepted": [4, 4, 4, 7, 6, 11, 8, 8, 12, 10, 9, 16, 6, 7, 6, 6, 4, 8, 2, 6, 0, 0], "Discarded": [0, 1, 0, 1, 2, 3, 4, 3, 1, 2, 2, 2, 2, 0, 1, 0, 1, 1, 0, 1, 0, 1], "New": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "Blocked": [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 2], "Ready To Verify": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 1, 3, 4], "Analysing": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "In Progress": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "Ready": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "Test": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "Deployed": [0, 0, 0, 0, 0, 0, 1, 1, 2, 0, 1, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0], "To Rework": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0]}, "count": 197}, "local": {"local": [4, 3, 5, 5, 5, 11, 7, 8, 8, 6, 10, 15, 6, 8, 7, 5, 5, 9, 3, 8, 4, 4], "global": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "estados": {"Accepted": [4, 2, 4, 4, 3, 9, 5, 6, 7, 4, 7, 13, 5, 6, 6, 5, 4, 6, 1, 6, 0, 0], "Discarded": [0, 1, 0, 1, 2, 2, 2, 1, 1, 2, 2, 2, 1, 0, 1, 0, 1, 1, 0, 1, 0, 0], "New": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "Blocked": [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1], "Ready To Verify": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 1, 3, 3], "Analysing": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "In Progress": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "Ready": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "Test": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "Deployed": [0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0], "To Rework": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0]}, "count": 146}, "global": {"local": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "global": [0, 2, 0, 3, 3, 3, 6, 5, 7, 6, 2, 3, 2, 2, 0, 1, 0, 2, 1, 0, 0, 3], "estados": {"Accepted": [0, 2, 0, 3, 3, 2, 3, 2, 5, 6, 2, 3, 1, 1, 0, 1, 0, 2, 1, 0, 0, 0], "Discarded": [0, 0, 0, 0, 0, 1, 2, 2, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1], "New": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "Blocked": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1], "Ready To Verify": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1], "Analysing": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "In Progress": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "Ready": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "Test": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "Deployed": [0, 0, 0, 0, 0, 0, 1, 0, 2, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0], "To Rework": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, "count": 51}}, "validacion": {"all": {"local": [2, 5, 3, 8, 7, 2, 0, 2, 2, 4, 3, 11, 10, 5, 6, 7, 5, 7, 2, 1, 1, 3], "global": [1, 2, 2, 1, 3, 3, 2, 0, 1, 1, 2, 3, 3, 2, 0, 2, 0, 2, 0, 0, 1, 0], "estados": {"Accepted": [3, 6, 4, 9, 8, 3, 2, 2, 2, 5, 5, 12, 10, 6, 6, 9, 5, 9, 1, 0, 0, 0], "Discarded": [0, 0, 1, 0, 1, 2, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0], "New": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "Blocked": [0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 2], "Ready To Verify": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "Analysing": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "In Progress": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0], "Ready": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 1, 1], "Test": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "Deployed": [0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0], "To Rework": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, "count": 128}, "local": {"local": [2, 5, 3, 8, 7, 2, 0, 2, 2, 4, 3, 11, 10, 5, 6, 7, 5, 7, 2, 1, 1, 3], "global": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "estados": {"Accepted": [2, 5, 2, 8, 6, 2, 0, 2, 2, 4, 3, 10, 8, 4, 6, 7, 5, 7, 1, 0, 0, 0], "Discarded": [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0], "New": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "Blocked": [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2], "Ready To Verify": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "Analysing": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "In Progress": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0], "Ready": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 1], "Test": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "Deployed": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0], "To Rework": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, "count": 96}, "global": {"local": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "global": [1, 2, 2, 1, 3, 3, 2, 0, 1, 1, 2, 3, 3, 2, 0, 2, 0, 2, 0, 0, 1, 0], "estados": {"Accepted": [1, 1, 2, 1, 2, 1, 2, 0, 0, 1, 2, 2, 2, 2, 0, 2, 0, 2, 0, 0, 0, 0], "Discarded": [0, 0, 0, 0, 1, 2, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0], "New": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "Blocked": [0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "Ready To Verify": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "Analysing": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "In Progress": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "Ready": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0], "Test": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "Deployed": [0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "To Rework": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, "count": 31}}, "delayAnalisis": {"all": {"labels": ["1 sprint", "2 sprints", "3 sprints", "4 sprints", "5 sprints", "6 sprints", "7 sprints", "8 sprints"], "values": [49, 66, 35, 26, 12, 4, 3, 2], "n": 197}, "local": {"labels": ["1 sprint", "2 sprints", "3 sprints", "4 sprints", "5 sprints", "6 sprints", "7 sprints", "8 sprints"], "values": [32, 48, 25, 23, 11, 4, 2, 1], "n": 146}, "global": {"labels": ["1 sprint", "2 sprints", "3 sprints", "4 sprints", "5 sprints", "7 sprints", "8 sprints"], "values": [17, 18, 10, 3, 1, 1, 1], "n": 51}}, "delayValidacion": {"all": {"labels": ["1 sprint", "2 sprints", "3 sprints", "4 sprints", "5 sprints", "6 sprints", "7 sprints", "8 sprints", "10 sprints"], "values": [61, 32, 17, 7, 5, 1, 2, 1, 2], "n": 128}, "local": {"labels": ["1 sprint", "2 sprints", "3 sprints", "4 sprints", "5 sprints", "7 sprints", "10 sprints"], "values": [56, 18, 12, 4, 2, 2, 2], "n": 96}, "global": {"labels": ["1 sprint", "2 sprints", "3 sprints", "4 sprints", "5 sprints", "6 sprints", "8 sprints"], "values": [5, 13, 5, 3, 3, 1, 1], "n": 31}}, "migracion": {"all": {"total": 36, "migradas": 21, "pendientes": 15}, "local": {"total": 36, "migradas": 21, "pendientes": 15}, "global": {"total": 0, "migradas": 0, "pendientes": 0}}, "localPeople": {"names": ["OSCAR JAVIER VEGA BELLO", "JOSE CARLOS SILVA SILVA", "CARLOS EDUARDO MANZANO VELAZQUEZ", "JOHN ALEJANDRO ALFONSO NIÑO", "ANDRES FELIPE DEOSSA SALAVERRIA"], "totals": {"OSCAR JAVIER VEGA BELLO": [4, 9, 6, 13, 9, 13, 9, 8, 8, 6, 10, 14, 3, 6, 6, 6, 7, 5, 1, 4, 2, 7], "JOSE CARLOS SILVA SILVA": [0, 0, 0, 0, 0, 0, 1, 3, 1, 3, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "CARLOS EDUARDO MANZANO VELAZQUEZ": [0, 0, 0, 0, 0, 0, 0, 0, 2, 1, 3, 3, 6, 4, 3, 3, 5, 4, 2, 1, 2, 0], "JOHN ALEJANDRO ALFONSO NIÑO": [3, 0, 2, 1, 3, 0, 0, 0, 0, 0, 0, 5, 3, 2, 1, 2, 4, 4, 3, 3, 1, 0], "ANDRES FELIPE DEOSSA SALAVERRIA": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 4, 1, 3, 3, 1, 2, 1, 1, 0, 0]}, "estados": {"OSCAR JAVIER VEGA BELLO": {"Accepted": [4, 8, 4, 12, 7, 11, 6, 7, 7, 4, 3, 8, 0, 4, 2, 3, 5, 5, 0, 0, 0, 0], "Discarded": [0, 1, 1, 1, 1, 2, 2, 1, 1, 2, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0], "New": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 2, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0], "Blocked": [0, 0, 1, 0, 1, 0, 1, 0, 0, 0, 2, 1, 0, 0, 1, 0, 1, 0, 0, 0, 1, 3], "Ready To Verify": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 1, 0, 1, 2, 2, 0, 0, 1, 4, 1, 3], "Analysing": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "In Progress": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0], "Ready": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 1, 0, 1, 0, 0, 0, 0, 1]}, "JOSE CARLOS SILVA SILVA": {"Accepted": [0, 0, 0, 0, 0, 0, 1, 3, 1, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "Discarded": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, "CARLOS EDUARDO MANZANO VELAZQUEZ": {"Accepted": [0, 0, 0, 0, 0, 0, 0, 0, 2, 1, 1, 0, 3, 0, 1, 2, 0, 1, 0, 0, 0, 0], "Discarded": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "New": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0], "Blocked": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0], "Ready To Verify": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0], "Analysing": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 1, 0, 0, 0, 1, 0, 0, 0], "In Progress": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 2, 1, 1, 1, 0, 0], "Ready": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "Test": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 2, 1, 0, 0, 2, 0]}, "JOHN ALEJANDRO ALFONSO NIÑO": {"Accepted": [3, 0, 2, 1, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0], "Discarded": [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 1, 0, 0], "Blocked": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 1, 2, 0, 0, 0, 1, 1, 0, 0, 0], "Ready To Verify": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 0, 0, 0, 0, 0], "In Progress": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 1, 0, 1, 0, 1, 0, 1, 0, 0, 0], "Ready": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0], "Test": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 2, 0, 0], "To Rework": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0]}, "ANDRES FELIPE DEOSSA SALAVERRIA": {"Accepted": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0], "Discarded": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0], "New": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 1, 1, 0, 1, 1, 0, 0, 0, 0, 0], "Blocked": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0], "Ready To Verify": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0], "Analysing": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0], "In Progress": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0], "Ready": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0], "Test": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0], "To Rework": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0]}}}, "localTotal": 292, "sprintOrder": ["Q1   Sprint 1", "Q1   Sprint 2", "Q1   Sprint 3", "Q1   Sprint 4", "Q1   Sprint 5", "Q1   Sprint 6", "Q2   Sprint 1", "Q2   Sprint 2", "Q2   Sprint 3", "Q2   Sprint 4", "Q2   Sprint 5", "Q2   Sprint 6+St", "Q3   Sprint 1", "Q3   Sprint 2", "Q3   Sprint 3", "Q3   Sprint 4", "Q3   Sprint 5", "Q3   Sprint 6+St", "Q4  Sprint 1", "Q4  Sprint 2", "Q4  Sprint 3", "Q4  Sprint 4"], "sprintLabels": ["Q1 S1", "Q1 S2", "Q1 S3", "Q1 S4", "Q1 S5", "Q1 S6", "Q2 S1", "Q2 S2", "Q2 S3", "Q2 S4", "Q2 S5", "Q2 S6+St", "Q3 S1", "Q3 S2", "Q3 S3", "Q3 S4", "Q3 S5", "Q3 S6+St", "Q4 S1", "Q4 S2", "Q4 S3", "Q4 S4"], "estadosList": ["Accepted", "Discarded", "New", "Blocked", "Ready To Verify", "Analysing", "In Progress", "Ready", "Test", "Deployed", "To Rework"], "teamDist": {"local": 291, "global": 95, "other": 1, "total": 387}, "meta": {"sheets": {"general": "estatus general", "sprint": "estatus por sprint", "equipo": "equipo"}, "globalColumn": "Holding", "extraSprints": ["Q3   Sprint 3", "Q3   Sprint 4", "Q3   Sprint 5", "Q3   Sprint 6+St", "Q4  Sprint 1", "Q4  Sprint 2", "Q4  Sprint 3", "Q4  Sprint 4"], "rowsGeneral": 387, "rowsSprint": 389, "migGeneral": 36, "migSprint": 36}};
+let DATA = {"totals": {"all": {"total": 398, "withSprint": 363}, "local": {"total": 300, "withSprint": 274}, "global": {"total": 96, "withSprint": 87}}, "estados": {"all": {"Accepted": 307, "Discarded": 40, "New": 7, "Blocked": 10, "Ready To Verify": 13, "Analysing": 4, "In Progress": 2, "Ready": 4, "Test": 1, "Deployed": 9, "To Rework": 0}, "local": {"Accepted": 234, "Discarded": 28, "New": 5, "Blocked": 6, "Ready To Verify": 12, "Analysing": 4, "In Progress": 2, "Ready": 3, "Test": 1, "Deployed": 5, "To Rework": 0}, "global": {"Accepted": 73, "Discarded": 12, "New": 2, "Blocked": 2, "Ready To Verify": 1, "Analysing": 0, "In Progress": 0, "Ready": 1, "Test": 0, "Deployed": 4, "To Rework": 0}}, "estatusGeneral": {"all": {"sprintTeam": {"local": [7, 9, 8, 14, 12, 13, 10, 11, 11, 10, 15, 26, 16, 13, 13, 14, 17, 15, 6, 9, 5, 7, 13], "global": [1, 4, 3, 4, 6, 6, 8, 5, 7, 7, 4, 6, 9, 4, 0, 3, 0, 4, 1, 0, 1, 3, 1]}, "estadoBySprint": {"Accepted": [8, 11, 9, 17, 14, 14, 13, 12, 14, 14, 16, 28, 20, 13, 12, 16, 15, 17, 4, 7, 1, 4, 4], "Discarded": [0, 1, 1, 1, 3, 5, 4, 3, 1, 3, 2, 3, 3, 1, 1, 1, 2, 1, 0, 1, 0, 1, 1], "New": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1], "Blocked": [0, 1, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 2, 3], "Ready To Verify": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 1, 4, 3, 3], "Analysing": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "In Progress": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1], "Ready": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 1, 0, 1], "Test": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1], "Deployed": [0, 0, 0, 0, 0, 0, 1, 1, 2, 0, 1, 0, 1, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0], "To Rework": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, "avance": {"totals": [8, 12, 10, 18, 17, 19, 17, 15, 15, 17, 18, 31, 23, 14, 13, 17, 17, 18, 6, 9, 5, 8, 8], "totalPerSprint": [8, 13, 11, 18, 18, 19, 18, 16, 18, 17, 19, 32, 25, 17, 13, 17, 17, 19, 8, 9, 6, 10, 15], "pct": [100.0, 92.3, 90.9, 100.0, 94.4, 100.0, 94.4, 93.8, 83.3, 100.0, 94.7, 96.9, 92.0, 82.4, 100.0, 100.0, 100.0, 94.7, 75.0, 100.0, 83.3, 80.0, 53.3]}}, "local": {"sprintTeam": {"local": [7, 9, 8, 14, 12, 13, 10, 11, 11, 10, 15, 26, 16, 13, 13, 14, 17, 15, 6, 9, 5, 7, 13], "global": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, "estadoBySprint": {"Accepted": [7, 8, 6, 13, 9, 11, 8, 9, 10, 8, 12, 23, 13, 10, 12, 13, 15, 13, 3, 7, 1, 3, 3], "Discarded": [0, 1, 1, 1, 2, 2, 2, 1, 1, 2, 2, 3, 1, 1, 1, 1, 2, 1, 0, 1, 0, 0, 1], "New": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1], "Blocked": [0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 2], "Ready To Verify": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 1, 4, 2, 3], "Analysing": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "In Progress": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1], "Ready": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1], "Test": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1], "Deployed": [0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 1, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0], "To Rework": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, "avance": {"totals": [7, 9, 7, 14, 11, 13, 10, 10, 11, 10, 14, 26, 14, 11, 13, 14, 17, 14, 5, 9, 5, 5, 7], "totalPerSprint": [7, 9, 8, 14, 12, 13, 10, 11, 11, 10, 15, 26, 16, 13, 13, 14, 17, 15, 6, 9, 5, 7, 13], "pct": [100.0, 100.0, 87.5, 100.0, 91.7, 100.0, 100.0, 90.9, 100.0, 100.0, 93.3, 100.0, 87.5, 84.6, 100.0, 100.0, 100.0, 93.3, 83.3, 100.0, 100.0, 71.4, 53.8]}}, "global": {"sprintTeam": {"local": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "global": [1, 4, 3, 4, 6, 6, 8, 5, 7, 7, 4, 6, 9, 4, 0, 3, 0, 4, 1, 0, 1, 3, 1]}, "estadoBySprint": {"Accepted": [1, 3, 3, 4, 5, 3, 5, 3, 4, 6, 4, 5, 7, 3, 0, 3, 0, 4, 1, 0, 0, 1, 1], "Discarded": [0, 0, 0, 0, 1, 3, 2, 2, 0, 1, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0], "New": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "Blocked": [0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "Ready To Verify": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0], "Analysing": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "In Progress": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "Ready": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0], "Test": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "Deployed": [0, 0, 0, 0, 0, 0, 1, 0, 2, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0], "To Rework": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, "avance": {"totals": [1, 3, 3, 4, 6, 6, 7, 5, 4, 7, 4, 5, 9, 3, 0, 3, 0, 4, 1, 0, 0, 3, 1], "totalPerSprint": [1, 4, 3, 4, 6, 6, 8, 5, 7, 7, 4, 6, 9, 4, 0, 3, 0, 4, 1, 0, 1, 3, 1], "pct": [100.0, 75.0, 100.0, 100.0, 100.0, 100.0, 87.5, 100.0, 57.1, 100.0, 100.0, 83.3, 100.0, 75.0, 0.0, 100.0, 0.0, 100.0, 100.0, 0.0, 0.0, 100.0, 100.0]}}}, "estatusGeneralSprint": {"all": {"sprintTeam": {"local": [7, 9, 8, 14, 12, 13, 10, 11, 11, 10, 15, 26, 16, 13, 13, 14, 17, 15, 7, 9, 5, 7, 13], "global": [1, 4, 3, 4, 6, 6, 8, 5, 7, 7, 4, 6, 9, 4, 0, 3, 0, 4, 1, 0, 1, 3, 1]}, "estadoBySprint": {"Accepted": [8, 11, 9, 17, 14, 14, 13, 12, 17, 13, 7, 11, 3, 5, 4, 6, 5, 9, 0, 0, 0, 0, 4], "Discarded": [0, 1, 1, 1, 2, 5, 4, 3, 1, 3, 3, 1, 2, 0, 1, 0, 1, 1, 0, 1, 0, 1, 1], "New": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 6, 2, 5, 0, 2, 1, 0, 0, 0, 0, 0, 1], "Blocked": [0, 1, 1, 0, 2, 0, 1, 0, 0, 0, 2, 5, 1, 3, 1, 1, 1, 2, 2, 0, 1, 4, 3], "Ready To Verify": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 5, 3, 2, 4, 3, 2, 2, 4, 1, 4, 3], "Analysing": [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 3, 0, 2, 1, 0, 0, 1, 0, 0, 0, 0], "In Progress": [0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 3, 2, 0, 2, 3, 3, 1, 2, 1, 1, 0, 1], "Ready": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 4, 0, 1, 0, 1, 2, 1, 0, 0, 1, 1], "Test": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 1, 0, 0, 2, 2, 0, 3, 2, 0, 1], "Deployed": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "To Rework": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0]}, "avance": {"totals": [8, 12, 10, 18, 16, 19, 17, 15, 18, 16, 12, 14, 10, 8, 7, 10, 9, 12, 2, 5, 1, 5, 8], "totalPerSprint": [8, 13, 11, 18, 18, 19, 18, 16, 18, 17, 19, 32, 25, 17, 13, 17, 17, 19, 8, 9, 6, 10, 15], "pct": [100.0, 92.3, 90.9, 100.0, 88.9, 100.0, 94.4, 93.8, 100.0, 94.1, 63.2, 43.8, 40.0, 47.1, 53.8, 58.8, 52.9, 63.2, 25.0, 55.6, 16.7, 50.0, 53.3]}}, "local": {"sprintTeam": {"local": [7, 9, 8, 14, 12, 13, 10, 11, 11, 10, 15, 26, 16, 13, 13, 14, 17, 15, 7, 9, 5, 7, 13], "global": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, "estadoBySprint": {"Accepted": [7, 8, 6, 13, 9, 11, 7, 10, 10, 8, 4, 9, 3, 4, 4, 5, 5, 8, 0, 0, 0, 0, 3], "Discarded": [0, 1, 1, 1, 2, 2, 2, 1, 1, 2, 3, 1, 1, 0, 1, 0, 1, 1, 0, 1, 0, 0, 1], "New": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 5, 1, 5, 0, 1, 1, 0, 0, 0, 0, 0, 1], "Blocked": [0, 0, 1, 0, 1, 0, 1, 0, 0, 0, 2, 4, 1, 2, 1, 0, 1, 2, 2, 0, 1, 3, 2], "Ready To Verify": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 1, 0, 1, 2, 4, 3, 1, 1, 4, 1, 3, 3], "Analysing": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 0, 2, 1, 0, 0, 1, 0, 0, 0, 0], "In Progress": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 0, 2, 3, 3, 1, 2, 1, 0, 0, 1], "Ready": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 3, 0, 1, 0, 1, 0, 1, 0, 0, 1, 1], "Test": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 1, 0, 0, 2, 2, 0, 3, 2, 0, 1], "Deployed": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "To Rework": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0]}, "avance": {"totals": [7, 9, 7, 14, 11, 13, 9, 11, 11, 10, 9, 11, 4, 5, 7, 9, 9, 10, 1, 5, 1, 3, 7], "totalPerSprint": [7, 9, 8, 14, 12, 13, 10, 11, 11, 10, 15, 26, 16, 13, 13, 14, 17, 15, 7, 9, 5, 7, 13], "pct": [100.0, 100.0, 87.5, 100.0, 91.7, 100.0, 90.0, 100.0, 100.0, 100.0, 60.0, 42.3, 25.0, 38.5, 53.8, 64.3, 52.9, 66.7, 14.3, 55.6, 20.0, 42.9, 53.8]}}, "global": {"sprintTeam": {"local": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "global": [1, 4, 3, 4, 6, 6, 8, 5, 7, 7, 4, 6, 9, 4, 0, 3, 0, 4, 1, 0, 1, 3, 1]}, "estadoBySprint": {"Accepted": [1, 3, 3, 4, 5, 3, 6, 2, 7, 5, 3, 2, 0, 1, 0, 1, 0, 1, 0, 0, 0, 0, 1], "Discarded": [0, 0, 0, 0, 0, 3, 2, 2, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0], "New": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0], "Blocked": [0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0, 1, 0], "Ready To Verify": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 5, 2, 0, 0, 0, 1, 1, 0, 0, 1, 0], "Analysing": [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "In Progress": [0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0], "Ready": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0], "Test": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "Deployed": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "To Rework": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, "avance": {"totals": [1, 3, 3, 4, 5, 6, 8, 4, 7, 6, 3, 3, 6, 3, 0, 1, 0, 2, 1, 0, 0, 2, 1], "totalPerSprint": [1, 4, 3, 4, 6, 6, 8, 5, 7, 7, 4, 6, 9, 4, 0, 3, 0, 4, 1, 0, 1, 3, 1], "pct": [100.0, 75.0, 100.0, 100.0, 83.3, 100.0, 100.0, 80.0, 100.0, 85.7, 75.0, 50.0, 66.7, 75.0, 0.0, 33.3, 0.0, 50.0, 100.0, 0.0, 0.0, 66.7, 100.0]}}}, "analisis": {"all": {"local": [4, 3, 5, 5, 5, 11, 7, 8, 8, 6, 10, 15, 6, 8, 7, 5, 5, 9, 3, 8, 4, 4, 7], "global": [0, 2, 0, 3, 3, 3, 6, 5, 7, 6, 2, 3, 2, 2, 0, 1, 0, 2, 1, 0, 0, 3, 0], "estados": {"Accepted": [4, 4, 4, 7, 6, 11, 8, 9, 11, 9, 9, 16, 6, 7, 6, 6, 4, 9, 2, 6, 0, 2, 1], "Discarded": [0, 1, 0, 1, 2, 3, 4, 3, 1, 3, 2, 2, 2, 0, 1, 0, 1, 1, 0, 1, 0, 1, 1], "New": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1], "Blocked": [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0], "Ready To Verify": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 1, 4, 3, 3], "Analysing": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "In Progress": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "Ready": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0], "Test": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1], "Deployed": [0, 0, 0, 0, 0, 0, 1, 1, 2, 0, 1, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0], "To Rework": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, "count": 204}, "local": {"local": [4, 3, 5, 5, 5, 11, 7, 8, 8, 6, 10, 15, 6, 8, 7, 5, 5, 9, 3, 8, 4, 4, 7], "global": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "estados": {"Accepted": [4, 2, 4, 4, 3, 9, 5, 6, 7, 4, 7, 13, 5, 6, 6, 5, 4, 7, 1, 6, 0, 1, 1], "Discarded": [0, 1, 0, 1, 2, 2, 2, 1, 1, 2, 2, 2, 1, 0, 1, 0, 1, 1, 0, 1, 0, 0, 1], "New": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1], "Blocked": [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0], "Ready To Verify": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 1, 4, 2, 3], "Analysing": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "In Progress": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "Ready": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0], "Test": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1], "Deployed": [0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0], "To Rework": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, "count": 153}, "global": {"local": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "global": [0, 2, 0, 3, 3, 3, 6, 5, 7, 6, 2, 3, 2, 2, 0, 1, 0, 2, 1, 0, 0, 3, 0], "estados": {"Accepted": [0, 2, 0, 3, 3, 2, 3, 3, 4, 5, 2, 3, 1, 1, 0, 1, 0, 2, 1, 0, 0, 1, 0], "Discarded": [0, 0, 0, 0, 0, 1, 2, 2, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0], "New": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "Blocked": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "Ready To Verify": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0], "Analysing": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "In Progress": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "Ready": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "Test": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "Deployed": [0, 0, 0, 0, 0, 0, 1, 0, 2, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0], "To Rework": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, "count": 51}}, "validacion": {"all": {"local": [2, 5, 3, 8, 7, 2, 0, 2, 2, 4, 3, 11, 10, 5, 6, 7, 5, 7, 2, 1, 1, 3, 6], "global": [1, 2, 2, 1, 3, 3, 2, 0, 1, 1, 2, 3, 3, 2, 0, 2, 0, 2, 0, 0, 1, 0, 1], "estados": {"Accepted": [3, 6, 4, 9, 8, 3, 2, 2, 2, 5, 5, 12, 10, 6, 6, 9, 5, 9, 1, 1, 1, 2, 3], "Discarded": [0, 0, 1, 0, 1, 2, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0], "New": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "Blocked": [0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 3], "Ready To Verify": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "Analysing": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "In Progress": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1], "Ready": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1], "Test": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "Deployed": [0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "To Rework": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, "count": 136}, "local": {"local": [2, 5, 3, 8, 7, 2, 0, 2, 2, 4, 3, 11, 10, 5, 6, 7, 5, 7, 2, 1, 1, 3, 6], "global": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "estados": {"Accepted": [2, 5, 2, 8, 6, 2, 0, 2, 2, 4, 3, 10, 8, 4, 6, 7, 5, 7, 1, 1, 1, 2, 2], "Discarded": [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0], "New": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "Blocked": [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2], "Ready To Verify": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "Analysing": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "In Progress": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1], "Ready": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1], "Test": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "Deployed": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "To Rework": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, "count": 102}, "global": {"local": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "global": [1, 2, 2, 1, 3, 3, 2, 0, 1, 1, 2, 3, 3, 2, 0, 2, 0, 2, 0, 0, 1, 0, 1], "estados": {"Accepted": [1, 1, 2, 1, 2, 1, 2, 0, 0, 1, 2, 2, 2, 2, 0, 2, 0, 2, 0, 0, 0, 0, 1], "Discarded": [0, 0, 0, 0, 1, 2, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "New": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "Blocked": [0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "Ready To Verify": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "Analysing": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "In Progress": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "Ready": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0], "Test": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "Deployed": [0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "To Rework": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, "count": 32}}, "delayAnalisis": {"all": {"labels": ["1 sprint", "2 sprints", "3 sprints", "4 sprints", "5 sprints", "6 sprints", "7 sprints", "8 sprints"], "values": [45, 69, 38, 28, 11, 7, 4, 2], "n": 204}, "local": {"labels": ["1 sprint", "2 sprints", "3 sprints", "4 sprints", "5 sprints", "6 sprints", "7 sprints", "8 sprints"], "values": [30, 50, 27, 25, 10, 7, 3, 1], "n": 153}, "global": {"labels": ["1 sprint", "2 sprints", "3 sprints", "4 sprints", "5 sprints", "7 sprints", "8 sprints"], "values": [15, 19, 11, 3, 1, 1, 1], "n": 51}}, "delayValidacion": {"all": {"labels": ["1 sprint", "2 sprints", "3 sprints", "4 sprints", "5 sprints", "6 sprints", "7 sprints", "8 sprints", "10 sprints"], "values": [60, 36, 20, 7, 5, 3, 2, 1, 2], "n": 136}, "local": {"labels": ["1 sprint", "2 sprints", "3 sprints", "4 sprints", "5 sprints", "6 sprints", "7 sprints", "10 sprints"], "values": [54, 22, 15, 3, 2, 2, 2, 2], "n": 102}, "global": {"labels": ["1 sprint", "2 sprints", "3 sprints", "4 sprints", "5 sprints", "6 sprints", "8 sprints"], "values": [6, 13, 5, 3, 3, 1, 1], "n": 32}}, "migracion": {"all": {"total": 39, "migradas": 34, "pendientes": 5}, "local": {"total": 39, "migradas": 34, "pendientes": 5}, "global": {"total": 0, "migradas": 0, "pendientes": 0}}, "localPeople": {"names": ["OSCAR JAVIER VEGA BELLO", "JOSE CARLOS SILVA SILVA", "CARLOS EDUARDO MANZANO VELAZQUEZ", "JOHN ALEJANDRO ALFONSO NIÑO", "ANDRES FELIPE DEOSSA SALAVERRIA"], "totals": {"OSCAR JAVIER VEGA BELLO": [4, 9, 6, 13, 9, 13, 9, 8, 8, 6, 10, 14, 3, 6, 6, 6, 7, 5, 1, 4, 2, 7, 7], "JOSE CARLOS SILVA SILVA": [0, 0, 0, 0, 0, 0, 1, 3, 1, 3, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "CARLOS EDUARDO MANZANO VELAZQUEZ": [0, 0, 0, 0, 0, 0, 0, 0, 2, 1, 3, 3, 6, 4, 3, 3, 5, 4, 2, 1, 2, 0, 3], "JOHN ALEJANDRO ALFONSO NIÑO": [3, 0, 2, 1, 3, 0, 0, 0, 0, 0, 0, 5, 3, 2, 1, 2, 4, 4, 3, 3, 1, 0, 1], "ANDRES FELIPE DEOSSA SALAVERRIA": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 4, 1, 3, 3, 1, 2, 1, 1, 0, 0, 2]}, "estados": {"OSCAR JAVIER VEGA BELLO": {"Accepted": [4, 8, 4, 12, 7, 11, 6, 7, 7, 4, 3, 8, 0, 4, 2, 3, 5, 5, 0, 0, 0, 0, 3], "Discarded": [0, 1, 1, 1, 1, 2, 2, 1, 1, 2, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "New": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 2, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0], "Blocked": [0, 0, 1, 0, 1, 0, 1, 0, 0, 0, 2, 1, 0, 0, 1, 0, 1, 0, 0, 0, 1, 3, 0], "Ready To Verify": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 1, 0, 1, 2, 2, 0, 0, 1, 4, 1, 3, 3], "Analysing": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "In Progress": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1], "Ready": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0]}, "JOSE CARLOS SILVA SILVA": {"Accepted": [0, 0, 0, 0, 0, 0, 1, 3, 1, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "Discarded": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, "CARLOS EDUARDO MANZANO VELAZQUEZ": {"Accepted": [0, 0, 0, 0, 0, 0, 0, 0, 2, 1, 1, 0, 3, 0, 1, 2, 0, 1, 0, 0, 0, 0, 0], "Discarded": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1], "New": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0], "Blocked": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1], "Ready To Verify": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0], "Analysing": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0], "In Progress": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 2, 1, 1, 1, 0, 0, 0], "Ready": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "Test": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 2, 1, 0, 0, 2, 0, 1]}, "JOHN ALEJANDRO ALFONSO NIÑO": {"Accepted": [3, 0, 2, 1, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0], "Discarded": [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 1, 0, 0, 0], "Blocked": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 1, 2, 0, 0, 0, 1, 1, 0, 0, 0, 1], "Ready To Verify": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 0, 0, 0, 0, 0, 0], "In Progress": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 1, 0, 1, 0, 1, 0, 1, 0, 0, 0, 0], "Ready": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0], "Test": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0], "To Rework": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0]}, "ANDRES FELIPE DEOSSA SALAVERRIA": {"Accepted": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0], "Discarded": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0], "New": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 1, 1, 0, 1, 1, 0, 0, 0, 0, 0, 1], "Blocked": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0], "Ready To Verify": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0], "Analysing": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0], "In Progress": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0], "Ready": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1], "Test": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0], "To Rework": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}}}, "localTotal": 301, "sprintOrder": ["Q1   Sprint 1", "Q1   Sprint 2", "Q1   Sprint 3", "Q1   Sprint 4", "Q1   Sprint 5", "Q1   Sprint 6", "Q2   Sprint 1", "Q2   Sprint 2", "Q2   Sprint 3", "Q2   Sprint 4", "Q2   Sprint 5", "Q2   Sprint 6+St", "Q3   Sprint 1", "Q3   Sprint 2", "Q3   Sprint 3", "Q3   Sprint 4", "Q3   Sprint 5", "Q3   Sprint 6+St", "Q4  Sprint 1", "Q4  Sprint 2", "Q4  Sprint 3", "Q4  Sprint 4", "Q4  Sprint 5"], "sprintLabels": ["Q1 S1", "Q1 S2", "Q1 S3", "Q1 S4", "Q1 S5", "Q1 S6", "Q2 S1", "Q2 S2", "Q2 S3", "Q2 S4", "Q2 S5", "Q2 S6+St", "Q3 S1", "Q3 S2", "Q3 S3", "Q3 S4", "Q3 S5", "Q3 S6+St", "Q4 S1", "Q4 S2", "Q4 S3", "Q4 S4", "Q4 S5"], "estadosList": ["Accepted", "Discarded", "New", "Blocked", "Ready To Verify", "Analysing", "In Progress", "Ready", "Test", "Deployed", "To Rework"], "teamDist": {"local": 300, "global": 96, "other": 2, "total": 398}, "meta": {"sheets": {"general": "estatus general", "sprint": "estatus por sprint", "equipo": "equipo"}, "globalColumn": "Holding", "extraSprints": ["Q3   Sprint 3", "Q3   Sprint 4", "Q3   Sprint 5", "Q3   Sprint 6+St", "Q4  Sprint 1", "Q4  Sprint 2", "Q4  Sprint 3", "Q4  Sprint 4", "Q4  Sprint 5"], "rowsGeneral": 398, "rowsSprint": 400, "migGeneral": 39, "migSprint": 39}};
 
 const ESTADO_COLORS = {
   Accepted: '#0ca30c', Discarded: '#e34948', New: '#4a3aa7', Blocked: '#d03b3b',
@@ -222,6 +199,7 @@ const ESTADO_BADGE = {
 };
 const PERSON_COLORS = ['#1baf7a','#eda100','#2a78d6','#e34948','#9085e9','#eb6834','#4a3aa7'];
 const MIG_COLORS = { migradas: '#0ca30c', pendientes: '#E5605F' };
+const TEAM_LABEL = { all:'Todos', local:'Local', global:'Holding' };
 
 const charts = {};
 function destroy(id) { if (charts[id]) { charts[id].destroy(); delete charts[id]; } }
@@ -412,6 +390,9 @@ function buildComboChart(canvasId, localArr, globalArr, estadosObj, legendId, te
     tension:0.25, fill:false, order: e === 'Accepted' ? 0 : 1
   }));
 
+  const lArr = team === 'global' ? localArr.map(() => 0) : localArr;
+  const gArr = team === 'local'  ? globalArr.map(() => 0) : globalArr;
+
   charts[canvasId] = new Chart(document.getElementById(canvasId), {
     data: { labels:DATA.sprintLabels, datasets:[...barDatasets, ...lineDatasets] },
     options: {
@@ -424,7 +405,7 @@ function buildComboChart(canvasId, localArr, globalArr, estadosObj, legendId, te
       },
       plugins:{ legend:{display:false} }
     },
-    plugins:[totalLabelPlugin(localArr, globalArr), pointValuePlugin]
+    plugins:[totalLabelPlugin(lArr, gArr), pointValuePlugin]
   });
 }
 
@@ -471,6 +452,41 @@ function buildAvanceChart(canvasId, avance) {
       ctx.restore();
     }}]
   });
+}
+
+/* ---------- Retrasos ---------- */
+function renderDelayChart(canvasId, dist, baseColor, highlightColor) {
+  destroy(canvasId);
+  if (!dist.values.length) return;
+  const maxIdx = dist.values.indexOf(Math.max(...dist.values));
+  const colors = dist.values.map((_, i) => i === maxIdx ? highlightColor : baseColor);
+  charts[canvasId] = new Chart(document.getElementById(canvasId), {
+    type:'bar',
+    data:{ labels:dist.labels, datasets:[{ data:dist.values, backgroundColor:colors, borderRadius:4 }] },
+    options:{ responsive:true, maintainAspectRatio:false, layout:{padding:{top:20}},
+      scales:{ x:{grid:{display:false}, ticks:{autoSkip:false, maxRotation:45, font:{size:10}}},
+               y:{grid:{color:'#e1e0d9'}, beginAtZero:true, ticks:{precision:0}} },
+      plugins:{ legend:{display:false} } },
+    plugins:[{ id:'delayLabel', afterDatasetsDraw(chart) {
+      const {ctx}=chart; ctx.save();
+      ctx.font='600 11px sans-serif'; ctx.fillStyle='#52514e'; ctx.textAlign='center';
+      const meta=chart.getDatasetMeta(0);
+      dist.values.forEach((v, i) => { const bar=meta.data[i]; if(!bar) return; ctx.fillText(v, bar.x, bar.y-6); });
+      ctx.restore();
+    }}]
+  });
+}
+
+function renderDelay(wrapId, canvasId, noteId, dist, baseColor, hiColor) {
+  const wrap = document.getElementById(wrapId);
+  document.getElementById(noteId).textContent = dist.n + ' tareas con retraso (homework delay > 0)';
+  if (!dist.values.length) {
+    destroy(canvasId);
+    wrap.innerHTML = '<div class="empty-msg">Sin tareas con retraso para este equipo</div>';
+    return;
+  }
+  if (!document.getElementById(canvasId)) wrap.innerHTML = `<canvas id="${canvasId}"></canvas>`;
+  renderDelayChart(canvasId, dist, baseColor, hiColor);
 }
 
 /* ---------- Equipo local ---------- */
@@ -559,34 +575,6 @@ function buildLocalChart() {
   });
 }
 
-/* ---------- Retrasos ---------- */
-function renderDelayChart(canvasId, dist, baseColor, highlightColor) {
-  destroy(canvasId);
-  if (!dist.values.length) return;
-  const maxIdx = dist.values.indexOf(Math.max(...dist.values));
-  const colors = dist.values.map((_, i) => i === maxIdx ? highlightColor : baseColor);
-  charts[canvasId] = new Chart(document.getElementById(canvasId), {
-    type:'bar',
-    data:{ labels:dist.labels, datasets:[{ data:dist.values, backgroundColor:colors, borderRadius:4 }] },
-    options:{ responsive:true, maintainAspectRatio:false, layout:{padding:{top:20}},
-      scales:{ x:{grid:{display:false}, ticks:{autoSkip:false, maxRotation:45, font:{size:10}}},
-               y:{grid:{color:'#e1e0d9'}, beginAtZero:true, ticks:{precision:0}} },
-      plugins:{ legend:{display:false} } },
-    plugins:[{ id:'delayLabel', afterDatasetsDraw(chart) {
-      const {ctx}=chart; ctx.save();
-      ctx.font='600 11px sans-serif'; ctx.fillStyle='#52514e'; ctx.textAlign='center';
-      const meta=chart.getDatasetMeta(0);
-      dist.values.forEach((v, i) => { const bar=meta.data[i]; if(!bar) return; ctx.fillText(v, bar.x, bar.y-6); });
-      ctx.restore();
-    }}]
-  });
-}
-
-function toggleEmpty(canvasId, emptyId, isEmpty) {
-  document.getElementById(canvasId).parentElement.style.display = isEmpty ? 'none' : '';
-  document.getElementById(emptyId).style.display = isEmpty ? 'block' : 'none';
-}
-
 /* ---------- Orquestación ---------- */
 function renderAll(team) {
   renderTotals(team);
@@ -605,18 +593,13 @@ function renderAll(team) {
   buildAvanceChart('chartAvanceES', es.avance);
 
   const an = DATA.analisis[team], va = DATA.validacion[team];
+  document.getElementById('note-an').textContent = an.count + ' tareas de análisis con sprint';
+  document.getElementById('note-va').textContent = va.count + ' tareas de validación con sprint';
   buildComboChart('chartAN', an.local, an.global, an.estados, 'leg-an', team);
   buildComboChart('chartVA', va.local, va.global, va.estados, 'leg-va', team);
-  document.getElementById('note-an').textContent = an.count + ' tareas';
-  document.getElementById('note-va').textContent = va.count + ' tareas';
 
-  const da = DATA.delayAnalisis[team], dv = DATA.delayValidacion[team];
-  toggleEmpty('chartDelayAN', 'empty-dan', !da.values.length);
-  toggleEmpty('chartDelayVA', 'empty-dva', !dv.values.length);
-  renderDelayChart('chartDelayAN',  da, 'rgba(42,120,214,0.35)',  'rgba(12,73,158,0.9)');
-  renderDelayChart('chartDelayVA',  dv, 'rgba(27,175,122,0.35)', 'rgba(8,80,65,0.9)');
-  document.getElementById('note-dan').textContent = da.n + ' tareas con retraso';
-  document.getElementById('note-dva').textContent = dv.n + ' tareas con retraso';
+  renderDelay('wrap-dan', 'chartDelayAN', 'note-dan', DATA.delayAnalisis[team],   'rgba(42,120,214,0.35)', 'rgba(12,73,158,0.9)');
+  renderDelay('wrap-dva', 'chartDelayVA', 'note-dva', DATA.delayValidacion[team], 'rgba(27,175,122,0.35)', 'rgba(8,80,65,0.9)');
 }
 
 function setTeam(team) {
@@ -624,23 +607,14 @@ function setTeam(team) {
   renderAll(team);
 }
 
-(function initMeta() {
-  const m = DATA.meta;
-  const labels = DATA.sprintLabels;
-  document.getElementById('hdr-meta').textContent =
-    `Generado el 18/11/2026 · ${labels[0]} a ${labels[labels.length - 1]} · ${m.migGeneral} tareas de migración excluidas de los indicadores`;
-  document.getElementById('foot').textContent =
-    `Hojas: ${m.sheets.general} · ${m.sheets.sprint} · ${m.sheets.equipo} — Columna Holding: ${m.globalColumn}`;
-})();
+const m = DATA.meta;
+document.getElementById('hdr-meta').textContent =
+  `Generado el 2 de diciembre de 2026 · ${m.rowsGeneral} tareas en estatus general y ${m.rowsSprint} en estatus por sprint (sin migración)`;
+document.getElementById('foot').textContent =
+  `Hojas: ${m.sheets.general} / ${m.sheets.sprint} / ${m.sheets.equipo}. Tareas de migración excluidas: ${m.migGeneral} (general), ${m.migSprint} (por sprint).`;
 
-if (typeof Chart === 'undefined') {
-  document.querySelector('main').insertAdjacentHTML('afterbegin',
-    '<div class="card" style="color:#7F1D1D;background:#FEE2E2">No se pudo cargar Chart.js. Conéctate a internet y recarga la página para ver las gráficas.</div>');
-} else {
-  Chart.defaults.font.family = '"Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif';
-  renderAll('all');
-  renderLocalPeople();
-}
+renderAll('all');
+renderLocalPeople();
 </script>
 </body>
 </html>
